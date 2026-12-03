@@ -1,8 +1,0 @@
-/* admin/missions/route.css -- missions table page overrides only */
-/* Core table and toolbar styles are in admin.css */
-
-.admin-missions-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-l);
-}

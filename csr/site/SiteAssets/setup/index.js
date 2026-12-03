@@ -36,19 +36,69 @@ const btnToggleSiteAssets = document.getElementById('btn-toggle-siteassets');
 initLog(logEl);
 
 // -- Optional data generation ------------------------------------------------
+// Project-specific customizations re-applied here if update-environment overwrites setup files.
 // generate.js is optional. If the file is absent or exports no generateData
 // function, hide the generation inputs entirely.
 let generateData = null;
+let seedSiteContent = null;
+let genConfig = { requires: ['Tasks'], label: 'Generate Data', countOptions: null };
+let seedConfig = null;
+let btnSeedContent = null;
+let loadSampleData = null;
+let sampleConfig = null;
+let btnSampleData = null;
+
 try {
-  ({ generateData } = await import('./generate.js'));
+  const genModule = await import('./generate.js');
+  generateData = genModule.generateData ?? null;
+  seedSiteContent = genModule.seedSiteContent ?? null;
+  if (genModule.GENERATE_CONFIG) genConfig = genModule.GENERATE_CONFIG;
+  if (genModule.SEED_CONFIG) seedConfig = genModule.SEED_CONFIG;
+  loadSampleData = genModule.loadSampleData ?? null;
+  if (genModule.SAMPLE_DATA_CONFIG) sampleConfig = genModule.SAMPLE_DATA_CONFIG;
 } catch (e) {
   console.warn('[setup] generate.js unavailable -- generation disabled', e);
 }
+
 const genEnabled = typeof generateData === 'function';
 if (!genEnabled) {
   genCountSelect.previousElementSibling?.remove(); // adjacent separator
   genCountSelect.remove();
   btnGenData.remove();
+} else {
+  btnGenData.textContent = genConfig.label || 'Generate Data';
+  if (Array.isArray(genConfig.countOptions) && genConfig.countOptions.length > 0) {
+    genCountSelect.innerHTML = '';
+    for (const opt of genConfig.countOptions) {
+      const el = document.createElement('option');
+      el.value = String(opt.value);
+      el.textContent = opt.label;
+      genCountSelect.appendChild(el);
+    }
+  }
+}
+
+if (typeof seedSiteContent === 'function' && seedConfig && genEnabled) {
+  btnSeedContent = document.createElement('button');
+  btnSeedContent.type = 'button';
+  btnSeedContent.id = 'btn-seed-content';
+  btnSeedContent.textContent = seedConfig.label || 'Seed Site Content';
+  btnSeedContent.className = btnGenData.className;
+  btnSeedContent.disabled = true;
+  btnGenData.insertAdjacentElement('afterend', btnSeedContent);
+  btnSeedContent.addEventListener('click', doSeedContent);
+}
+
+// 'Load sample data' writes the local mock dataset (mockData.js) to the real lists.
+if (typeof loadSampleData === 'function' && sampleConfig && genEnabled) {
+  btnSampleData = document.createElement('button');
+  btnSampleData.type = 'button';
+  btnSampleData.id = 'btn-sample-data';
+  btnSampleData.textContent = sampleConfig.label || 'Load sample data';
+  btnSampleData.className = btnGenData.className;
+  btnSampleData.disabled = true;
+  (btnSeedContent || btnGenData).insertAdjacentElement('afterend', btnSampleData);
+  btnSampleData.addEventListener('click', doLoadSampleData);
 }
 
 // -- Scan orchestration ------------------------------------------------------
@@ -85,9 +135,21 @@ async function doScan() {
   }
 
   if (genEnabled) {
-    const tasksExists = result.scanResult.Tasks?.exists ?? false;
-    btnGenData.disabled = !tasksExists;
-    genCountSelect.disabled = !tasksExists;
+    const allListsExist = Array.isArray(genConfig.requires)
+      ? genConfig.requires.every(n => result.scanResult[n]?.exists ?? false)
+      : false;
+    btnGenData.disabled = !allListsExist;
+    genCountSelect.disabled = !allListsExist;
+  }
+
+  if (btnSeedContent && seedConfig) {
+    const seedListExists = result.scanResult[seedConfig.list]?.exists ?? false;
+    btnSeedContent.disabled = !seedListExists;
+  }
+
+  if (btnSampleData && sampleConfig) {
+    const sampleListsExist = sampleConfig.requires.every(n => result.scanResult[n]?.exists ?? false);
+    btnSampleData.disabled = !sampleListsExist;
   }
 
   busy = false;
@@ -132,6 +194,40 @@ async function doGenerateData() {
     busy = false;
     setBusy(false, btnScan);
   }
+}
+
+// -- Seed site content orchestration -----------------------------------------
+async function doSeedContent() {
+  if (busy) return;
+  busy = true;
+  setBusy(true, btnScan);
+  try {
+    await seedSiteContent(siteApi);
+  } catch (e) {
+    console.error('[index.doSeedContent]', e);
+    log('Site content seed failed: ' + (e.message || 'unknown error'), 'error');
+  } finally {
+    busy = false;
+    setBusy(false, btnScan);
+  }
+  await doScan();
+}
+
+// -- Load sample data orchestration ------------------------------------------
+async function doLoadSampleData() {
+  if (busy) return;
+  busy = true;
+  setBusy(true, btnScan);
+  try {
+    await loadSampleData(siteApi);
+  } catch (e) {
+    console.error('[index.doLoadSampleData]', e);
+    log('Loading sample data failed: ' + (e.message || 'unknown error'), 'error');
+  } finally {
+    busy = false;
+    setBusy(false, btnScan);
+  }
+  await doScan();
 }
 
 // -- Event delegation --------------------------------------------------------

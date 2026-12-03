@@ -4,10 +4,18 @@
 /** Display title of the site's default document library (the SharePoint "Title" field, not the URL slug). */
 export const DOC_LIBRARY_TITLE = 'Team Documents';
 
-/** Subfolder (relative to library root) where homepage media files are uploaded. */
+/**
+ * Display title of the Site Assets library (its URL segment is always SiteAssets, but the
+ * title is localized on non-English sites -- change this constant here if the target site
+ * differs). Site-content images (hero, banner, about, footer sign-off) and homepage resource
+ * documents are stored here.
+ */
+export const SITE_ASSETS_LIBRARY_TITLE = 'Site Assets';
+
+/** Subfolder (relative to the Site Assets library root) where homepage media files are uploaded. */
 export const HOME_MEDIA_FOLDER = 'media';
 
-/** Subfolder (relative to library root) where homepage resource documents are uploaded. */
+/** Subfolder (relative to the Site Assets library root) where homepage resource documents are uploaded. */
 export const HOME_RESOURCES_FOLDER = 'public/homepage/resources';
 
 /**

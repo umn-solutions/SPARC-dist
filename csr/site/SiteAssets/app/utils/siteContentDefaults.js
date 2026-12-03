@@ -21,7 +21,7 @@ export const SITE_CONTENT = {
   // -------------------------------------------------------------------------
   'home.banner.image': {
     text: '',
-    placement: 'Home page > Top banner > Image file name in Team Documents/media (leaving blank hides the banner)',
+    placement: 'Home page > Top banner > Image file name in Site Assets/media (leaving blank hides the banner)',
     label: 'Banner image file',
     kind: 'image',
     group: 'Banner',
@@ -59,45 +59,31 @@ export const SITE_CONTENT = {
   },
   'home.hero.image': {
     text: '',
-    placement: 'Home page > Hero > Image file name in Team Documents/media (leaving blank shows the default placeholder)',
+    placement: 'Home page > Hero > Image file name in Site Assets/media (leaving blank shows the default placeholder)',
     label: 'Hero image file',
     kind: 'image',
     group: 'Hero',
   },
   // -------------------------------------------------------------------------
-  // About box (intro band) -- two title + body blocks
+  // About box (intro band) -- single heading + body block
   // -------------------------------------------------------------------------
-  'home.about.title1': {
+  'home.about.title': {
     text: 'Give your time where it matters',
-    placement: 'Home page > About the platform > Block 1 heading',
-    label: 'About block 1 heading',
+    placement: 'Home page > About the platform > Heading',
+    label: 'About heading',
     kind: 'text',
     group: 'About box',
   },
-  'home.about.body1': {
+  'home.about.body': {
     text: 'This platform brings our people together with volunteering missions run by partner organisations across the communities we serve. Browse open missions, find a cause that matches your skills and your schedule, and lend your time where it makes a real difference.\n\nEvery mission explains what you will do, the skills involved, the time commitment, and how to take part. New opportunities are added regularly, so check back often or use the catalog to find the ones that fit you.',
-    placement: 'Home page > About the platform > Block 1 body text (leave a blank line between paragraphs)',
-    label: 'About block 1 body',
-    kind: 'multiline',
-    group: 'About box',
-  },
-  'home.about.title2': {
-    text: 'How it works',
-    placement: 'Home page > About the platform > Block 2 heading',
-    label: 'About block 2 heading',
-    kind: 'text',
-    group: 'About box',
-  },
-  'home.about.body2': {
-    text: 'Browse the missions catalog and find an opportunity that fits your interests and availability.\n\nRegister for a mission. Depending on the mission settings, your place may be confirmed immediately or subject to organiser approval.\n\nOnce confirmed, follow the mission details to get in touch with the organiser and prepare for the day.',
-    placement: 'Home page > About the platform > Block 2 body text (leave a blank line between paragraphs)',
-    label: 'About block 2 body',
+    placement: 'Home page > About the platform > Body text (leave a blank line between paragraphs)',
+    label: 'About body',
     kind: 'multiline',
     group: 'About box',
   },
   'home.about.image': {
     text: '',
-    placement: 'Home page > About the platform > Image file name in Team Documents/media (leaving blank shows the default placeholder)',
+    placement: 'Home page > About the platform > Image file name in Site Assets/media (leaving blank shows the default placeholder)',
     label: 'About image file',
     kind: 'image',
     group: 'About box',
@@ -148,7 +134,7 @@ export const SITE_CONTENT = {
   // -------------------------------------------------------------------------
   'footer.program.image': {
     text: '',
-    placement: 'Footer > Program sign-off > Image file name inside Team Documents/media (upload the image first; leaving blank shows the program text instead)',
+    placement: 'Footer > Program sign-off > Image file name inside Site Assets/media (upload the image first; leaving blank shows the program text instead)',
     label: 'Program image file',
     kind: 'image',
     group: 'Footer program',

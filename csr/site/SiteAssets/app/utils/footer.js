@@ -6,7 +6,7 @@ import {
 } from '../libs/nofbiz/nofbiz.base.js';
 import { loadSiteContent } from './siteContent.js';
 import { buildFileUrl } from './documents.js';
-import { DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER } from './constants.js';
+import { SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER } from './constants.js';
 
 // Module-level memoised promise -- resolved at most once per page lifetime.
 // loadSiteContent never rejects (falls back to defaults on SP failure),
@@ -73,7 +73,7 @@ async function _fillFooter(footer) {
     if (imageFileName) {
       let imageSrc = '';
       try {
-        imageSrc = await buildFileUrl(DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER, imageFileName);
+        imageSrc = await buildFileUrl(SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER, imageFileName);
       } catch (err) {
         console.warn('[footer] program image URL resolution failed', { imageFileName, err });
       }

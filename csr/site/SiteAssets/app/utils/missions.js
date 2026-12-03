@@ -112,6 +112,29 @@ export function missionDisplayTitle(mission) {
 }
 
 // ---------------------------------------------------------------------------
+// createItem response helpers
+// ---------------------------------------------------------------------------
+
+/**
+ * Extracts the new item Id from a ListApi.createItem response.
+ * Handles the mock interceptor format ({ Id, ... }) and the real
+ * SharePoint verbose response format ({ d: { Id, ... } }).
+ *
+ * Returns null when the response is absent or the Id cannot be parsed
+ * as a positive integer.
+ *
+ * @param {unknown} response - Return value of listApi.createItem().
+ * @returns {number|null}
+ */
+export function getCreatedItemId(response) {
+  if (!response) return null;
+  const id = response.Id ?? response.ID ?? response.d?.Id ?? response.d?.ID ?? null;
+  if (id == null) return null;
+  const n = Number(id);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+// ---------------------------------------------------------------------------
 // Date formatting
 // ---------------------------------------------------------------------------
 

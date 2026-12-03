@@ -13,7 +13,7 @@ import {
 import { formatNumber, makeFigure } from '../utils/figures.js';
 import { pageShell, setPageTitle } from '../utils/layout.js';
 import { loadSiteContent, toParagraphs } from '../utils/siteContent.js';
-import { DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER, HOME_RESOURCES_FOLDER } from '../utils/constants.js';
+import { SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER, HOME_RESOURCES_FOLDER } from '../utils/constants.js';
 import { listFolderFiles, buildFileUrl } from '../utils/documents.js';
 import { loadPlatformKPIs } from '../utils/kpis.js';
 import { getMissionStatus, isMissionHidden, MISSION_STATUSES, statusBadge } from '../utils/status.js';
@@ -24,7 +24,7 @@ export default defineRoute(async (config) => {
 
   // Phase 1: start all independent fetches in parallel.
   const contentPromise = loadSiteContent('home.');
-  const resourcesPromise = listFolderFiles(DOC_LIBRARY_TITLE, HOME_RESOURCES_FOLDER)
+  const resourcesPromise = listFolderFiles(SITE_ASSETS_LIBRARY_TITLE, HOME_RESOURCES_FOLDER)
     .catch((err) => { console.error('[home] resources fetch failed', err); return null; });
   const kpiDataPromise = loadPlatformKPIs()
     .catch((err) => { console.error('[home] loadPlatformKPIs failed', err); return null; });
@@ -47,15 +47,15 @@ export default defineRoute(async (config) => {
   const [heroImageSrc, bannerImageSrc, aboutImageSrc] = await Promise.all([
     // Hero image: null when not configured -- no placeholder is shown.
     heroFileName
-      ? buildFileUrl(DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER, heroFileName)
+      ? buildFileUrl(SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER, heroFileName)
           .catch((err) => { console.warn('[home] hero image URL failed', err); return null; })
       : Promise.resolve(null),
     bannerFileName
-      ? buildFileUrl(DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER, bannerFileName)
+      ? buildFileUrl(SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER, bannerFileName)
           .catch((err) => { console.warn('[home] banner image URL failed', err); return null; })
       : Promise.resolve(null),
     aboutFileName
-      ? buildFileUrl(DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER, aboutFileName)
+      ? buildFileUrl(SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER, aboutFileName)
           .catch((err) => { console.warn('[home] about image URL failed', err); return null; })
       : Promise.resolve(null),
   ]);
@@ -274,24 +274,11 @@ export default defineRoute(async (config) => {
   })();
 
   // ---------------------------------------------------------------------------
-  // Intro band -- about box (two title+body blocks) + resources aside
+  // Intro band -- about box + resources aside
   // ---------------------------------------------------------------------------
 
   const aboutImageSrcFinal = aboutImageSrc || ABOUT_PLACEHOLDER;
   const aboutImage = new Image(aboutImageSrcFinal, { class: 'intro__about-image', alt: '' });
-
-  const buildBodyBlock = (titleKey, bodyKey) => {
-    const bodyParagraphs = toParagraphs(t(bodyKey)).map(
-      (p) => new Text(p, { type: 'p', class: 'intro__body' }),
-    );
-    return new Container(
-      [
-        new Text(t(titleKey), { type: 'h2', class: 'intro__block-title' }),
-        ...bodyParagraphs,
-      ],
-      { class: 'intro__block' },
-    );
-  };
 
   const introBand = new Container(
     [
@@ -299,13 +286,9 @@ export default defineRoute(async (config) => {
         [
           new Container(
             [
-              new Container(
-                [
-                  buildBodyBlock('home.about.title1', 'home.about.body1'),
-                  buildBodyBlock('home.about.title2', 'home.about.body2'),
-                ],
-                { class: 'intro__blocks' },
-              ),
+              new Text('About the platform', { type: 'span', class: 'eyebrow' }),
+              new Text(t('home.about.title'), { type: 'h2', class: 'section-title' }),
+              ...toParagraphs(t('home.about.body')).map((p) => new Text(p, { type: 'p', class: 'intro__body' })),
               aboutImage,
             ],
             { class: 'intro__main surface' },

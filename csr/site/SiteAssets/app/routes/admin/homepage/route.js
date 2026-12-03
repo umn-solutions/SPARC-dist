@@ -28,7 +28,7 @@ import {
   formatMissionDates,
 } from '../../../utils/missions.js';
 import { getMissionStatus, isMissionHidden, MISSION_STATUSES, statusBadge } from '../../../utils/status.js';
-import { DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER, MISSIONS_LIST } from '../../../utils/constants.js';
+import { SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER, MISSIONS_LIST } from '../../../utils/constants.js';
 import { uploadFile, buildFileUrl, toSafeFileName } from '../../../utils/documents.js';
 import { createImageField } from '../../../utils/imageField.js';
 import { formatNumber } from '../../../utils/figures.js';
@@ -158,7 +158,7 @@ export default defineRoute(async (config) => {
 
       // Resolve the stored file name to a URL and pass it to the image field.
       if (storedValue) {
-        buildFileUrl(DOC_LIBRARY_TITLE, HOME_MEDIA_FOLDER, storedValue)
+        buildFileUrl(SITE_ASSETS_LIBRARY_TITLE, HOME_MEDIA_FOLDER, storedValue)
           .then((url) => imgObj.setCurrent(url))
           .catch((err) => console.warn('[homepage.editor] image URL resolution failed', { key, err }));
       }
@@ -267,7 +267,7 @@ export default defineRoute(async (config) => {
           } else if (imgObj.file) {
             try {
               const result = await uploadFile(
-                DOC_LIBRARY_TITLE,
+                SITE_ASSETS_LIBRARY_TITLE,
                 HOME_MEDIA_FOLDER,
                 imgObj.file,
                 { fileName: toSafeFileName(imgObj.file.name, 'home') },

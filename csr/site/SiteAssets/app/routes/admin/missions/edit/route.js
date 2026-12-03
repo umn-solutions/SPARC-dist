@@ -30,6 +30,7 @@ import {
   uploadMissionImage,
   deleteMissionCascade,
   MISSION_IMAGE_PLACEHOLDER,
+  getCreatedItemId,
 } from '../../../../utils/missions.js';
 import { MISSION_SECTIONS, MISSION_FIELDS } from '../../../../utils/missionFields.js';
 import { getMissionStatus, isMissionHidden, statusBadge, MISSION_STATUSES } from '../../../../utils/status.js';
@@ -560,7 +561,7 @@ export default defineRoute(async (config) => {
         // Use that directly; fall back to a Title-match lookup only when Id is absent
         // (should not happen in practice).
         const createResponse = await missionsApi.createItem(payload);
-        let newId = createResponse ? (createResponse.Id ?? createResponse.ID ?? createResponse.d?.Id) : null;
+        let newId = getCreatedItemId(createResponse);
         let newEtag = createResponse ? createResponse['odata.etag'] : null;
 
         if (!newId) {
