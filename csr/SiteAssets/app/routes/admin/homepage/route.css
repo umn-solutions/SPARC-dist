@@ -1,0 +1,317 @@
+/* admin/homepage -- Homepage editor overrides */
+
+/* -----------------------------------------------------------------------
+   Top toolbar (View homepage link)
+   ----------------------------------------------------------------------- */
+
+.hp-editor__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-l);
+}
+
+/* -----------------------------------------------------------------------
+   TabGroup chrome
+   ----------------------------------------------------------------------- */
+
+.hp-editor__tabs {
+  width: 100%;
+}
+
+/* -----------------------------------------------------------------------
+   Content tab -- group cards
+   ----------------------------------------------------------------------- */
+
+.hp-editor__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.hp-editor__group {
+  padding: var(--space-l) var(--space-xl);
+}
+
+.hp-editor__group-title {
+  margin: 0 0 var(--space-m);
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-primary);
+}
+
+.hp-editor__group-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+/* -----------------------------------------------------------------------
+   Field row
+   ----------------------------------------------------------------------- */
+
+.hp-editor__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.hp-editor__field-label {
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-primary);
+}
+
+.hp-editor__field-help {
+  font-size: var(--font-size-200);
+  color: var(--color-fg-tertiary);
+  line-height: 1.5;
+}
+
+/* Text and textarea controls fill the field width, overriding the
+   .form-control width:25ch from the framework. */
+.hp-editor__field .nofbiz__textinput,
+.hp-editor__field .nofbiz__textarea,
+.hp-editor__field .form-control {
+  width: 100%;
+  max-width: 540px;
+}
+
+.hp-editor__field-reset {
+  width: auto;
+}
+
+/* Actions row: Reset button right-aligned, same position for all field kinds */
+.hp-editor__field-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-xs);
+}
+
+/* -----------------------------------------------------------------------
+   Save / actions bar
+   ----------------------------------------------------------------------- */
+
+.hp-editor__content-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-l);
+  border-top: 1px solid var(--color-stroke-subtle);
+}
+
+.hp-editor__save-btn {
+  width: auto;
+}
+
+/* -----------------------------------------------------------------------
+   Carousel tab
+   ----------------------------------------------------------------------- */
+
+.hp-editor__section-header {
+  margin-bottom: var(--space-l);
+}
+
+.hp-editor__section-title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-primary);
+}
+
+.hp-editor__section-lead {
+  margin: 0;
+  font-size: var(--font-size-300);
+  color: var(--color-fg-secondary);
+  line-height: 1.6;
+}
+
+.hp-editor__carousel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--color-stroke-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-l);
+}
+
+.hp-editor__carousel-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-s) var(--space-m);
+  border-bottom: 1px solid var(--color-stroke-subtle);
+  background: var(--surface-card);
+}
+
+.hp-editor__carousel-row:last-child {
+  border-bottom: none;
+}
+
+.hp-editor__carousel-row--warn {
+  background: color-mix(in srgb, var(--color-warning-bg) 30%, var(--surface-card));
+}
+
+.hp-editor__carousel-order {
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-primary);
+  text-align: center;
+}
+
+.hp-editor__carousel-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.hp-editor__carousel-title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-primary);
+  font-size: var(--font-size-400);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hp-editor__carousel-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sNudge);
+  flex-wrap: wrap;
+}
+
+.hp-editor__carousel-dates {
+  font-size: var(--font-size-300);
+  color: var(--color-fg-secondary);
+}
+
+.hp-editor__carousel-warning {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-circular);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-fg);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-semibold);
+  width: fit-content;
+}
+
+.hp-editor__carousel-actions {
+  display: flex;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.hp-editor__carousel-action {
+  width: auto;
+  font-size: var(--font-size-300);
+  padding-inline: var(--space-m);
+}
+
+.hp-editor__carousel-remove {
+  color: var(--color-danger-fg, var(--color-fg-secondary));
+}
+
+.hp-editor__carousel-empty {
+  padding: var(--space-l);
+  text-align: center;
+  color: var(--color-fg-secondary);
+  font-size: var(--font-size-400);
+}
+
+/* Add mission selector row */
+.hp-editor__add-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-bottom: var(--space-l);
+}
+
+.hp-editor__subsection-title {
+  margin: 0;
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-primary);
+}
+
+/* ComboBox for adding missions: stretch to available width */
+.hp-editor__add-mission {
+  width: 100%;
+  max-width: 480px;
+}
+.hp-editor__add-mission .nofbiz__combobox,
+.hp-editor__add-mission .form-control {
+  width: 100%;
+}
+
+/* -----------------------------------------------------------------------
+   Figures tab
+   ----------------------------------------------------------------------- */
+
+.hp-editor__kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-l);
+  margin-bottom: var(--space-xl);
+}
+
+@media (max-width: 720px) {
+  .hp-editor__kpi-grid { grid-template-columns: 1fr; }
+}
+
+.hp-editor__kpi-tile {
+  padding: var(--space-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.hp-editor__kpi-value {
+  font-size: var(--size-figure);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-primary);
+  line-height: 1;
+}
+
+.hp-editor__kpi-label {
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hp-editor__kpi-definition {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-300);
+  color: var(--color-fg-tertiary);
+  line-height: 1.6;
+}
+
+.hp-editor__kpi-unavailable {
+  color: var(--color-fg-secondary);
+  font-size: var(--font-size-400);
+  margin-bottom: var(--space-xl);
+}
+
+.hp-editor__kpi-note {
+  padding: var(--space-l) var(--space-xl);
+}
+
+.hp-editor__kpi-note-title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-primary);
+}
+
+.hp-editor__kpi-note-body {
+  margin: 0;
+  font-size: var(--font-size-300);
+  color: var(--color-fg-secondary);
+  line-height: 1.6;
+}

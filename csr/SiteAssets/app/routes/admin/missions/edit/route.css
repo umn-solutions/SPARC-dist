@@ -1,0 +1,12 @@
+/* admin/missions/edit/route.css -- mission editor page overrides only */
+/* Core editor layout and field styles are in admin.css               */
+
+/* Keep image controls from inheriting .form-control width */
+.img-field .nofbiz__button {
+  width: auto;
+}
+
+/* Wider layout for the editor workspace */
+.admin-workspace--editor .admin-content {
+  max-width: 900px;
+}

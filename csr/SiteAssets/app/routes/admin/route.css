@@ -1,0 +1,18 @@
+/* -----------------------------------------------------------------------
+   admin/route.css -- Overview page (admin/) specific styles only.
+   Rail, workspace grid, reg dialog, and import styles live in admin.css
+   (loaded via ensureAdminStyles) and in the respective route.css files.
+   ----------------------------------------------------------------------- */
+
+.admin-overview-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.section-heading {
+  margin: 0 0 var(--space-m);
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-primary);
+}
