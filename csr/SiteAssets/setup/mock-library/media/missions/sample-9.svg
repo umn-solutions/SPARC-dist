@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#F3EEE2"/>
+  <rect x="250" y="650" width="1100" height="28" fill="#6b5e4b"/>
+  <rect x="420" y="300" width="760" height="24" rx="4" fill="#6b5e4b"/>
+  <rect x="420" y="476" width="760" height="24" rx="4" fill="#6b5e4b"/>
+  <rect x="420" y="300" width="24" height="350" fill="#6b5e4b"/>
+  <rect x="1156" y="300" width="24" height="350" fill="#6b5e4b"/>
+  <rect x="470" y="352" width="44" height="124" rx="4" fill="#007a4c"/>
+  <rect x="522" y="368" width="36" height="108" rx="4" fill="#5fbf8f"/>
+  <rect x="566" y="344" width="52" height="132" rx="4" fill="#3d362c"/>
+  <rect x="626" y="360" width="40" height="116" rx="4" fill="#00965d"/>
+  <rect x="674" y="372" width="34" height="104" rx="4" fill="#D9CDB0"/>
+  <rect x="716" y="348" width="48" height="128" rx="4" fill="#007a4c"/>
+  <rect x="800" y="384" width="120" height="30" rx="4" fill="#5fbf8f" transform="rotate(-8 860 399)"/>
+  <rect x="806" y="418" width="128" height="30" rx="4" fill="#3d362c"/>
+  <rect x="800" y="446" width="140" height="30" rx="4" fill="#00965d"/>
+  <rect x="980" y="356" width="42" height="120" rx="4" fill="#3d362c"/>
+  <rect x="1030" y="372" width="38" height="104" rx="4" fill="#D9CDB0"/>
+  <rect x="1076" y="350" width="50" height="126" rx="4" fill="#5fbf8f"/>
+  <rect x="470" y="534" width="38" height="116" rx="4" fill="#00965d"/>
+  <rect x="516" y="524" width="50" height="126" rx="4" fill="#D9CDB0"/>
+  <rect x="574" y="540" width="36" height="110" rx="4" fill="#007a4c"/>
+  <rect x="618" y="530" width="44" height="120" rx="4" fill="#5fbf8f"/>
+  <rect x="900" y="528" width="46" height="122" rx="4" fill="#3d362c"/>
+  <rect x="954" y="544" width="36" height="106" rx="4" fill="#007a4c"/>
+  <rect x="998" y="534" width="52" height="116" rx="4" fill="#00965d"/>
+  <rect x="1058" y="548" width="40" height="102" rx="4" fill="#D9CDB0"/>
+  <circle cx="780" cy="600" r="34" fill="#5fbf8f"/>
+  <rect x="768" y="630" width="24" height="20" fill="#6b5e4b"/>
+</svg>
