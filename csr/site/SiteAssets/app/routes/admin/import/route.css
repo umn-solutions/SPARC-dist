@@ -1,0 +1,170 @@
+/* admin/import/route.css -- import flow specific styles */
+
+.admin-import-root {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 60vh;
+  padding: var(--space-l);
+}
+
+.admin-import-card {
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.admin-import-card--wide {
+  width: min(1500px, 100%);
+}
+
+.admin-import-card--invalid {
+  border: 1px solid var(--color-fg-danger);
+}
+
+.admin-import-actions {
+  display: flex;
+  gap: var(--space-sNudge);
+  justify-content: flex-end;
+}
+
+.admin-import-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-height: 70vh;
+  overflow: auto;
+  padding-right: var(--space-xs);
+}
+
+.admin-import-sheet-title {
+  margin: 0 0 var(--space-s);
+  font-weight: 600;
+  font-size: var(--font-size-500);
+  border-bottom: 1px solid var(--color-stroke-subtle);
+  padding-bottom: var(--space-xs);
+}
+
+.admin-import-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.admin-import-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sNudge);
+  padding: var(--space-l);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-stroke-subtle);
+}
+
+.admin-import-section-title {
+  margin: 0 0 var(--space-xs);
+  font-weight: 600;
+  font-size: var(--font-size-400);
+  color: var(--color-fg-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-import-section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m) var(--space-l);
+}
+
+.admin-import-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-import-field--wide {
+  grid-column: 1 / -1;
+}
+
+.admin-import-field-error {
+  color: var(--color-fg-danger);
+  font-size: 0.85em;
+  margin-top: 2px;
+}
+
+.admin-import-sheet-input {
+  width: 100%;
+}
+
+.admin-import-sheet-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-s);
+}
+
+.admin-import-dedup-warn {
+  margin: 0;
+  padding: var(--space-xs) var(--space-s);
+  font-size: var(--font-size-300);
+  color: var(--color-fg-warning);
+  background: var(--color-bg-warning-subtle, color-mix(in srgb, var(--color-fg-warning) 10%, transparent));
+  border-left: 3px solid var(--color-fg-warning);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.admin-import-success-note {
+  margin: 0;
+  font-size: var(--font-size-300);
+  color: var(--color-fg-secondary);
+  padding: var(--space-s);
+  background: var(--color-bg-subtle);
+  border-left: 3px solid var(--color-brand-primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.admin-import-success-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.admin-import-success-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-xs) var(--space-s);
+  border-bottom: 1px solid var(--color-stroke-subtle);
+}
+
+.admin-import-success-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-import-success-edit.nofbiz__button {
+  flex-shrink: 0;
+  width: auto;
+}
+
+@media (max-width: 1100px) {
+  .admin-import-section-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-import-section-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-import-field--wide {
+    grid-column: auto;
+  }
+}

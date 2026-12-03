@@ -1,0 +1,581 @@
+/* ---------------------------------------------------------------------------
+   admin/volunteers/route.css
+   Route-specific overrides for the volunteer management page.
+   Shared admin.css handles bands, rail, workspace layout.
+   --------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------
+   Content wrapper
+   --------------------------------------------------------------------------- */
+
+.vol-content-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Toolbar
+   --------------------------------------------------------------------------- */
+
+.vol-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+  padding: var(--space-m);
+  background: var(--surface-card);
+  border: 1px solid var(--color-stroke-subtle);
+  border-radius: var(--radius-lg);
+}
+
+/* Override the 25ch form-control leak for TextInput */
+.vol-toolbar .nofbiz__textinput,
+.vol-toolbar-search {
+  width: 220px;
+  min-width: 140px;
+}
+
+/* Override the 25ch form-control leak for ComboBox */
+.vol-toolbar .nofbiz__combobox,
+.vol-toolbar-mission {
+  min-width: 200px;
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+
+.vol-toolbar-status {
+  min-width: 140px;
+  flex: 0 1 160px;
+}
+
+/* Checkbox width override -- never 25ch on a checkbox */
+.vol-toolbar .nofbiz__checkbox,
+.vol-toolbar-cb {
+  width: 1.25em;
+}
+
+/* Show finished label -- keep label+checkbox inline */
+.vol-toolbar .nofbiz__fieldlabel--left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+.vol-count-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 80px;
+}
+
+.vol-count-text {
+  font-size: var(--font-size-300);
+  color: var(--color-fg-secondary);
+}
+
+.vol-toolbar-btn {
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Mission summary strip
+   --------------------------------------------------------------------------- */
+
+.vol-summary-strip {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+  padding: var(--space-m);
+  background: var(--surface-card);
+  border: 1px solid var(--color-stroke-subtle);
+  border-radius: var(--radius-lg);
+}
+
+/* Hidden when empty */
+.vol-summary-strip:empty {
+  display: none;
+}
+
+.vol-summary-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.vol-summary-title {
+  font-weight: 600;
+  font-size: var(--font-size-400);
+  color: var(--color-fg-primary);
+}
+
+.vol-summary-meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+}
+
+.vol-summary-dates,
+.vol-summary-meta {
+  font-size: var(--font-size-300);
+  color: var(--color-fg-secondary);
+}
+
+.vol-summary-actions {
+  display: flex;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+.vol-summary-action-btn {
+  font-size: 0.88em;
+}
+
+/* ---------------------------------------------------------------------------
+   Bulk actions bar
+   --------------------------------------------------------------------------- */
+
+.vol-bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  flex-wrap: wrap;
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-brand-selected);
+  border: 1px solid var(--color-brand-primary);
+  border-radius: var(--radius-lg);
+}
+
+.vol-bulk-bar:empty {
+  display: none;
+}
+
+.vol-bulk-count {
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  color: var(--color-fg-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   Table
+   --------------------------------------------------------------------------- */
+
+.vol-table {
+  width: 100%;
+  border: 1px solid var(--color-stroke-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Row grid -- 9 columns:
+   [select] [volunteer] [mission] [reg-status] [date] [transport] [dietary] [notes] [actions]
+   --------------------------------------------------------------------------- */
+
+.vol-row {
+  display: grid;
+  grid-template-columns:
+    1.25em                /* select    */
+    1.5fr                 /* volunteer */
+    1.4fr                 /* mission   */
+    minmax(90px, 0.75fr)  /* reg-status */
+    minmax(80px, 0.65fr)  /* date       */
+    minmax(68px, 0.55fr)  /* transport  */
+    minmax(68px, 0.75fr)  /* dietary    */
+    0.85fr                /* notes      */
+    minmax(190px, 1.6fr); /* actions    */
+  align-items: start;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border-bottom: 1px solid var(--color-stroke-subtle);
+}
+
+.vol-row:last-child {
+  border-bottom: none;
+}
+
+.vol-row--header {
+  background: var(--color-bg-subtle);
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-fg-tertiary);
+  font-weight: 600;
+  align-items: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Column header placeholders (match row template)
+   --------------------------------------------------------------------------- */
+
+.vol-col-hdr {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Cells
+   --------------------------------------------------------------------------- */
+
+.vol-cell {
+  font-size: 0.93em;
+  color: var(--color-fg-primary);
+  min-width: 0;
+  word-break: break-word;
+}
+
+.vol-cell-select {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+/* Force checkbox to exactly 1.25em; never 25ch */
+.vol-cell-select .nofbiz__checkbox {
+  width: 1.25em;
+  flex-shrink: 0;
+}
+
+.vol-cell-volunteer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vol-cell-name {
+  font-weight: 600;
+  color: var(--color-fg-primary);
+}
+
+.vol-cell-email {
+  font-size: 0.85em;
+  color: var(--color-fg-secondary);
+}
+
+.vol-cell-mission {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vol-cell-m-title {
+  font-weight: 500;
+}
+
+.vol-cell-m-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.vol-cell-m-dates {
+  font-size: 0.82em;
+  color: var(--color-fg-secondary);
+}
+
+/* Prevent badge text from wrapping mid-word */
+.vol-cell-reg-status .status-badge,
+.vol-cell-m-meta .status-badge {
+  white-space: nowrap;
+}
+
+.vol-cell-reg-status {
+  display: flex;
+  align-items: flex-start;
+}
+
+.vol-cell-date {
+  font-size: 0.88em;
+  color: var(--color-fg-secondary);
+}
+
+.vol-cell-transport {
+  font-size: 0.88em;
+  color: var(--color-fg-secondary);
+}
+
+.vol-cell-dietary {
+  font-size: 0.88em;
+  color: var(--color-fg-secondary);
+  word-break: break-word;
+}
+
+.vol-cell-notes-wrap {
+  min-width: 0;
+}
+
+.vol-cell-notes {
+  font-size: 0.88em;
+  color: var(--color-fg-secondary);
+  display: block;
+}
+
+.vol-cell-notes--truncated {
+  cursor: help;
+}
+
+.vol-cell-empty {
+  color: var(--color-fg-disabled, var(--color-fg-tertiary));
+}
+
+.vol-cell-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.vol-action-btn {
+  font-size: 0.78em;
+  padding-block: 3px;
+  padding-inline: var(--space-s);
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* Profile button: visually quieter (secondary, reduced emphasis) */
+.vol-action-btn--profile {
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------------------
+   Add volunteer dialog form
+   --------------------------------------------------------------------------- */
+
+.vol-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: min(520px, 80vw);
+}
+
+/* Width overrides inside the add form -- prevent 25ch leak */
+.vol-add-form .nofbiz__combobox,
+.vol-add-people-picker,
+.vol-add-mission-combo,
+.vol-add-diet-combo {
+  width: 100%;
+  max-width: none;
+}
+
+.vol-add-form .nofbiz__textarea {
+  width: 100%;
+}
+
+.vol-add-form .nofbiz__checkbox,
+.vol-add-cb {
+  width: 1.25em;
+}
+
+.vol-add-form .nofbiz__fieldlabel--left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.vol-add-status {
+  min-height: 1.5em;
+}
+
+.vol-add-status-text {
+  margin: 0;
+  font-size: var(--font-size-300);
+  color: var(--color-fg-secondary);
+}
+
+.vol-add-status-text--warn {
+  color: var(--color-warning-fg, var(--color-fg-primary));
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   Profile side panel
+   --------------------------------------------------------------------------- */
+
+.vol-profile-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-m);
+}
+
+.vol-panel-loading {
+  color: var(--color-fg-secondary);
+  margin: 0;
+}
+
+.vol-panel-empty {
+  color: var(--color-fg-tertiary);
+  margin: 0;
+  font-style: italic;
+}
+
+.vol-panel-section-title {
+  margin-top: var(--space-m);
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-400);
+  font-weight: 600;
+  color: var(--color-fg-primary);
+  border-top: 1px solid var(--color-stroke-subtle);
+  padding-top: var(--space-m);
+}
+
+.vol-panel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vol-panel-label {
+  font-size: 0.78em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-fg-tertiary);
+}
+
+.vol-panel-value {
+  font-size: var(--font-size-300);
+  color: var(--color-fg-primary);
+}
+
+.vol-panel-value--empty {
+  color: var(--color-fg-tertiary);
+}
+
+.vol-panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxs);
+}
+
+.vol-panel-tag {
+  font-size: 0.82em;
+  padding: 2px var(--space-xs);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-stroke-subtle);
+  border-radius: var(--radius-circular);
+  color: var(--color-fg-secondary);
+}
+
+.vol-panel-m-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.vol-panel-m-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-stroke-subtle);
+  flex-wrap: wrap;
+}
+
+.vol-panel-m-row:last-child {
+  border-bottom: none;
+}
+
+.vol-panel-m-title {
+  font-size: var(--font-size-300);
+  font-weight: 500;
+  color: var(--color-fg-primary);
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.vol-panel-m-date {
+  font-size: 0.82em;
+  color: var(--color-fg-tertiary);
+  flex-shrink: 0;
+}
+
+.vol-panel-hours {
+  margin: var(--space-s) 0 0;
+  font-size: var(--font-size-300);
+  font-weight: 600;
+  color: var(--color-fg-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive: stacked card layout under 880px
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 880px) {
+  .vol-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vol-toolbar .nofbiz__textinput,
+  .vol-toolbar-search,
+  .vol-toolbar .nofbiz__combobox,
+  .vol-toolbar-mission,
+  .vol-toolbar-status {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .vol-row--header {
+    display: none;
+  }
+
+  .vol-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-m);
+    border-bottom: 1px solid var(--color-stroke-subtle);
+    background: var(--surface-card);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-xs);
+    border: 1px solid var(--color-stroke-subtle);
+  }
+
+  .vol-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .vol-table {
+    border: none;
+    background: transparent;
+  }
+
+  .vol-table-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .vol-cell-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--color-stroke-subtle);
+  }
+}
+
+@media (max-width: 600px) {
+  .vol-summary-strip {
+    flex-direction: column;
+  }
+
+  .vol-summary-actions {
+    width: 100%;
+  }
+
+  .vol-summary-action-btn {
+    flex: 1;
+  }
+}

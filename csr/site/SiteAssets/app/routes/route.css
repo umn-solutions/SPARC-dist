@@ -1,0 +1,3 @@
+/* route-specific overrides for the home page only */
+/* Home page styles live in css/styles.css (hero, carousel, intro, figures bands). */
+/* This file exists so the Router does not log a 404 when it auto-loads route CSS. */
